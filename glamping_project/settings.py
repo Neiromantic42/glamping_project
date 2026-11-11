@@ -201,7 +201,7 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = "afrika8759116@gmail.com"
-EMAIL_HOST_PASSWORD = "ikyr vves vdyo syhk"
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 OWNER_EMAIL = [
     "Ialexse@yandex.ru",
     "t_afrika_777ne@mail.ru",
