@@ -127,48 +127,78 @@
 <section class="first-block" id="first">
     <div class="hero-inner">
 
-        <!-- Локация -->
-        <p class="hero-location">{{ glamping.location }}</p>
+        <!-- Основное содержимое глэмпинга -->
+        <div class="hero-main-content">
 
-        <!-- Заголовок -->
-        <h1 class="hero-title">{{ glamping.title }}</h1>
+            <!-- Локация -->
+            <p class="hero-location">{{ glamping.location }}</p>
 
-        <!-- Слоган / краткая информация -->
-        <p class="hero-subtitle">
-            {{ glamping.description }}
-        </p>
-        <!-- ⬇️  КНОПКА ЗАБРОНИРОВАТЬ ПЕРВОГО БЛОКА -->
-        <a href="{% url 'bookings:booking' %}" class="hero-booking-button">
-            Забронировать
-        </a>
-        <!-- Адрес -->
-        <p class="hero-address">
-            {{ glamping.address }}
-        </p>
-        <!-- ⬇️  КНОПКА КИНОТЕАТРА -->
-        <a href="{% url 'cinema:cinema' %}" class="hero-cinema-button">
-            Кинотеатр - подробнее
-        </a>
-        <!-- Мини-преимущества / теги -->
-        <div class="hero-tags">
-            <span>📍 400 м до Камы</span>
-            <span>🔥 Мангал и костёр</span>
-            <span>📶 Wi-Fi 5G</span>
-            <span class="hero-tags-link">
-                <a href="{% url 'reviews:reviews' %}">
-                    ⭐ {{ avg_rating }} · {{ reviews_count }} отзыв{{ reviews_count|pluralize:"а,ов,ов" }}
-                </a>
+            <!-- Заголовок -->
+            <h1 class="hero-title">{{ glamping.title }}</h1>
+
+            <!-- Слоган / краткая информация -->
+            <p class="hero-subtitle">
+                {{ glamping.description }}
+            </p>
+
+            <a href="{% url 'bookings:booking' %}" class="hero-booking-button">
+                Забронировать
+            </a>
+
+            <!-- Адрес -->
+            <p class="hero-address">
+                {{ glamping.address }}
+            </p>
+
+            <!-- Кнопка кинотеатра -->
+            <a href="{% url 'cinema:cinema' %}" class="hero-cinema-button">
+                Кинотеатр - подробнее
+            </a>
+            <!-- Кнопка бани для мобильных устройств -->
+            <a href="https://banya-laishevo.ru/" class="hero-bathhouse-mobile">
+                <img
+                        src="{% static 'img/icons/bathhouse-icon.png' %}"
+                        alt=""
+                        class="hero-bathhouse-mobile-icon"
+                >
+                <span>Баня в Лаишево — подробнее</span>
+            </a>
+
+            <!-- Преимущества -->
+            <div class="hero-tags">
+                <span>📍 400 м до Камы</span>
+                <span>🔥 Мангал и костёр</span>
+                <span>📶 Wi-Fi 5G</span>
+                <span class="hero-tags-link">
+                    <a href="{% url 'reviews:reviews' %}">
+                        ⭐ {{ avg_rating }} · {{ reviews_count }} отзыв{{ reviews_count|pluralize:"а,ов,ов" }}
+                    </a>
+                </span>
+                <span>🏕 До 4 гостей</span>
+                <span>🎥 Видеонаблюдение</span>
+            </div>
+
+            <!-- Цена и условия -->
+            <div class="hero-info">
+                <span class="hero-price">{{ glamping.price_per_night }} ₽/сут (от 2x ночей)</span>
+                <span class="hero-price">1 ночь - {{ glamping.single_night_price }} ₽</span>
+                <span class="hero-hint">Залог {{ glamping.deposit }} ₽ · Заезд с {{ glamping.check_in_time }}</span>
+            </div>
+        </div>
+
+        <!-- Отдельная карточка бани для десктопа -->
+        <a href="https://banya-laishevo.ru/" class="hero-bathhouse-card">
+            <img
+                    src="{% static 'img/icons/bathhouse-icon.png' %}"
+                    alt="Баня в Лаишево"
+                    class="hero-bathhouse-icon"
+            >
+            <span class="hero-bathhouse-title">Баня в Лаишево</span>
+            <span class="hero-bathhouse-description">
+                Настоящий отдых в тёплой деревянной бане
             </span>
-            <span>🏕 До 4 гостей</span>
-            <span>🎥 Видеонаблюдение</span> <!-- Добавили -->
-        </div>
-
-        <!-- Информация о цене и условиях -->
-        <div class="hero-info">
-            <span class="hero-price">{{ glamping.price_per_night }} ₽/сут (от 2x ночей)</span>
-            <span class="hero-price">1 ночь - {{ glamping.single_night_price }} ₽</span>
-            <span class="hero-hint">Залог {{ glamping.deposit }} ₽ · Заезд с {{ glamping.check_in_time }}</span>
-        </div>
+            <span class="hero-bathhouse-link">Подробнее →</span>
+        </a>
 
     </div>
 </section>
@@ -349,10 +379,10 @@
                 <a href="https://t.me/shveinx?text=Здравствуйте!%20Хочу%20забронировать%20глэмпинг" target="_blank">
                     <img src="{% static 'img/icons-img/telegram.png' %}" alt="Telegram">
                 </a>
-{#                <a href="https://wa.me/79178521635?text=Здравствуйте!%20Хочу%20забронировать%20глэмпинг"#}
-{#                   target="_blank">#}
-{#                    <img src="{% static 'img/icons-img/whatsapp-log.png' %}" alt="Instagram">#}
-{#                </a>#}
+                {#                <a href="https://wa.me/79178521635?text=Здравствуйте!%20Хочу%20забронировать%20глэмпинг"#}
+                {#                   target="_blank">#}
+                {#                    <img src="{% static 'img/icons-img/whatsapp-log.png' %}" alt="Instagram">#}
+                {#                </a>#}
                 <a href="https://wa.me/79178521635?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B3%D0%BB%D1%8D%D0%BC%D0%BF%D0%B8%D0%BD%D0%B3"
                    target="_blank"
                    rel="noopener noreferrer">
